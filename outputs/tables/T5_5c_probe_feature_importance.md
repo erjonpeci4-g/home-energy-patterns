@@ -1,0 +1,19 @@
+| feature               |   importance_mean |   importance_sd | family             |
+|:----------------------|------------------:|----------------:|:-------------------|
+| daily_cv              |           0.15526 |         0.00494 | magnitude-adjacent |
+| mean_daily_kwh        |           0.13666 |         0.00346 | magnitude-adjacent |
+| weekday_weekend_ratio |           0.10015 |         0.0022  | other              |
+| thermal_r2            |           0.09703 |         0.00365 | other              |
+| morning_share         |           0.08396 |         0.00454 | timing             |
+| load_factor           |           0.0839  |         0.00335 | magnitude-adjacent |
+| daytime_share         |           0.07582 |         0.00447 | timing             |
+| holiday_ratio         |           0.07356 |         0.00336 | other              |
+| winter_summer_ratio   |           0.07098 |         0.00274 | other              |
+| base_load_share       |           0.07    |         0.00209 | magnitude-adjacent |
+| evening_share         |           0.06261 |         0.00083 | timing             |
+| night_share           |           0.06061 |         0.00113 | timing             |
+| profile_entropy       |           0.05486 |         0.00124 | timing             |
+| thermal_slope         |           0.05148 |         0.00128 | other              |
+| peak_sin              |           0.02438 |         0.00106 | timing             |
+| peak_hh               |           0.02346 |         0.00168 | timing             |
+| peak_cos              |           0.01293 |         0.00129 | timing             |

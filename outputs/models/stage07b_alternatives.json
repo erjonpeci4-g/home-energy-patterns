@@ -1,0 +1,69 @@
+{
+  "k_final": 4,
+  "primary_algorithm": "kmeans",
+  "primary_unchanged": true,
+  "verdict": "No alternative beats K-means on all three internal metrics; the primary solution stands unchallenged on the criteria fixed in Stage 8.",
+  "metadata": {
+    "kmedoids": {
+      "algorithm": "kmedoids",
+      "k": 4,
+      "seed": 42,
+      "n_iter": 5,
+      "total_cost": 6546.3526,
+      "medoid_indices": [
+        1521,
+        5374,
+        42,
+        5319
+      ],
+      "runtime_s": 0.767,
+      "fitting_space": "R1",
+      "relaxes": "mean centre -> medoid, robust to outliers"
+    },
+    "fuzzy_cmeans": {
+      "algorithm": "fuzzy_cmeans",
+      "k": 4,
+      "seed": 42,
+      "fuzzifier_m": 2.0,
+      "n_iter": 300,
+      "mean_max_membership": 0.2901,
+      "median_max_membership": 0.2777,
+      "pct_confident_above_0.7": 0.0,
+      "pct_ambiguous_below_0.5": 100.0,
+      "pct_margin_below_0.2": 99.06,
+      "mean_normalised_entropy": 0.991,
+      "runtime_s": 2.013,
+      "fitting_space": "R1",
+      "relaxes": "hard assignment -> degrees of membership"
+    },
+    "gmm": {
+      "algorithm": "gmm",
+      "k": 4,
+      "seed": 42,
+      "covariance_type": "diag",
+      "n_init": 10,
+      "converged": true,
+      "n_iter": 21,
+      "bic": -290394.63,
+      "aic": -292955.5,
+      "log_likelihood": 146864.75,
+      "mean_posterior_confidence": 0.9851,
+      "pct_confident_above_0.9": 95.4,
+      "runtime_s": 3.077,
+      "fitting_space": "R1",
+      "relaxes": "spherical equal-variance clusters -> per-cluster covariance"
+    },
+    "spectral": {
+      "algorithm": "spectral",
+      "k": 4,
+      "seed": 42,
+      "affinity": "nearest_neighbors",
+      "n_neighbors": 20,
+      "n_fitted": 2000,
+      "subsampled": true,
+      "runtime_s": 0.428,
+      "fitting_space": "R1",
+      "relaxes": "convex Euclidean clusters -> graph-based, non-convex"
+    }
+  }
+}

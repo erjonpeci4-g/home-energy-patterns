@@ -1,0 +1,4 @@
+reference_field,ari,nmi,ami,homogeneity,completeness,v_measure,n,n_clusters,n_groups,chi2,chi2_p,cramers_v
+Acorn_grouped (3 groups),0.00339,0.0032,0.00274,0.00352,0.00293,0.0032,5477,4,3,41.65,0.0,0.0617
+Acorn (17 categories),-0.00038,0.01113,0.00846,0.00864,0.01565,0.01113,5526,4,19,245.48,0.0,0.1217
+stdorToU (tariff),-0.00551,0.00139,0.00109,0.0025,0.00096,0.00139,5526,4,2,13.09,0.00444,0.0487

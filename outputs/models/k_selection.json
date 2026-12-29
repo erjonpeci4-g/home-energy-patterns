@@ -1,0 +1,8 @@
+{
+  "k_final": 4,
+  "reasoning": "k=4 is within 0.02 of the best silhouette and is also selected by at least one other criterion.",
+  "knee": 6,
+  "dendrogram_gap_k": 4,
+  "silhouette_at_k_final": 0.15397492838307011,
+  "band": "below the weak threshold"
+}

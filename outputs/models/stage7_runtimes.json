@@ -1,0 +1,9 @@
+{
+  "runtimes_s": {
+    "kmeans": 3.296,
+    "ward": 0.001,
+    "kshape": 256.93,
+    "dbscan": 1.134
+  },
+  "k_final": 4
+}

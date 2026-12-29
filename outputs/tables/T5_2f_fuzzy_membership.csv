@@ -1,0 +1,5 @@
+cluster,n_members,mean_membership_in_own_cluster,pct_members_above_0.7,pct_members_below_0.5,most_confused_with,pct_confused_with_that
+0,46,0.2632,0.0,100.0,3,86.96
+1,2401,0.3165,0.0,100.0,2,99.21
+2,691,0.2584,0.0,100.0,0,93.78
+3,2388,0.2732,0.0,100.0,0,100.0

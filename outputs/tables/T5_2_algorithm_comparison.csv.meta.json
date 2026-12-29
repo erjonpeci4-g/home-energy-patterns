@@ -1,0 +1,41 @@
+{
+  "stage": "Stage 8",
+  "timestamp_utc": "2026-08-22T17:44:52+00:00",
+  "git_sha": "0db849a",
+  "git_dirty": true,
+  "config_digest": "d534758c182425f9",
+  "config_path": "config\\config.yaml",
+  "libraries": {
+    "python": "3.13.6",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "tslearn": "0.9.0",
+    "matplotlib": "3.11.1",
+    "statsmodels": "0.14.6"
+  },
+  "runtime_seconds_so_far": 3.792,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": 4,
+  "columns": [
+    "algorithm",
+    "k",
+    "silhouette_common_space",
+    "silhouette_excluding_noise",
+    "coverage_pct",
+    "noise_pct",
+    "davies_bouldin",
+    "calinski_harabasz",
+    "n_clusters",
+    "largest_cluster_n",
+    "largest_cluster_pct",
+    "smallest_cluster_n",
+    "smallest_cluster_pct",
+    "size_ratio_largest_smallest",
+    "size_entropy_normalised",
+    "runtime_s"
+  ],
+  "artifact": "T5_2_algorithm_comparison.csv",
+  "artifact_bytes": 604
+}

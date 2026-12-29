@@ -1,0 +1,4 @@
+min_valid_days,n_households,pct_of_households,n_households_lost,median_valid_days_retained
+90,5554,99.89,6,643.0
+180,5538,99.6,22,643.0
+365,5376,96.69,184,645.0

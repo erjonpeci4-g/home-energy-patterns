@@ -1,0 +1,10 @@
+|   this_work_cluster | this_work_name                          | this_work_peak_clock   |   this_work_pct_of_sample | time_of_day_regime                | matches_ref1_cluster(s)   |
+|--------------------:|:----------------------------------------|:-----------------------|--------------------------:|:----------------------------------|:--------------------------|
+|                   0 | Low-Consumption Irregular 17:30 Peakers | 17:30                  |                     10.66 | evening (17:00-20:00)             | ref1 clusters 0, 2        |
+|                   1 | Night Users                             | 21:30                  |                     22.96 | evening/night (20:00-22:00)       | ref1 cluster 3            |
+|                   2 | Weather-Sensitive Evening Peakers       | 19:00                  |                     33.82 | evening (17:00-20:00)             | ref1 clusters 0, 2        |
+|                   3 | High-Consumption Steady Users           | 18:30                  |                     32.56 | evening (17:00-20:00)             | ref1 clusters 0, 2        |
+|                 nan | (none - not represented)                |                        |                    nan    | morning (05:00-08:00)             | n/a                       |
+|                 nan | (none - not represented)                |                        |                    nan    | midday (10:00-14:00)              | n/a                       |
+|                 nan | (none - not represented)                |                        |                    nan    | afternoon (15:00-18:00)           | n/a                       |
+|                 nan | (none - not represented)                |                        |                    nan    | post-midnight spike (00:00-02:00) | n/a                       |

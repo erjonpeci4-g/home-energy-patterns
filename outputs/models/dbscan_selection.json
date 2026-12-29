@@ -1,0 +1,47 @@
+{
+  "best": {
+    "space": "R1_pca",
+    "min_samples": 50,
+    "eps": 0.9697,
+    "eps_over_knee": 0.667,
+    "knee": 1.45455,
+    "largest_cluster_pct": 92.36,
+    "noise_fraction": 0.06587,
+    "runtime_s": 1.134,
+    "n_noise": 364,
+    "noise_pct": 6.587,
+    "coverage_pct": 93.413,
+    "n_clusters": 2,
+    "silhouette_excluding_noise": 0.4682141011159882,
+    "silhouette_noise_as_cluster": 0.31874984420933744,
+    "usable": true
+  },
+  "failure_summary": {
+    "n_configurations": 80,
+    "n_single_cluster": 58,
+    "n_above_noise_ceiling": 3,
+    "n_giant_cluster": 64,
+    "n_usable": 10,
+    "min_noise_fraction_seen": 0.0,
+    "max_clusters_seen": 13,
+    "noise_ceiling": 0.3
+  },
+  "concentration": {
+    "R1": {
+      "mean_farthest_over_nearest": 6.6968,
+      "median_nearest": 0.6765,
+      "median_farthest": 4.4056,
+      "relative_contrast": 5.6968,
+      "n_dimensions": 48,
+      "n_sampled": 500
+    },
+    "R1_pca": {
+      "mean_farthest_over_nearest": 7.8227,
+      "median_nearest": 0.5789,
+      "median_farthest": 4.3814,
+      "relative_contrast": 6.8227,
+      "n_dimensions": 11,
+      "n_sampled": 500
+    }
+  }
+}

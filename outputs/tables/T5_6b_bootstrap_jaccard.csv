@@ -1,0 +1,5 @@
+cluster,n_members,mean_jaccard,std_jaccard,min_jaccard,n_resamples,verdict
+0,589,0.8912,0.0908,0.2409,100,stable
+1,1269,0.9206,0.0622,0.5108,100,stable
+2,1869,0.9101,0.0761,0.3974,100,stable
+3,1799,0.96,0.0265,0.8161,100,stable

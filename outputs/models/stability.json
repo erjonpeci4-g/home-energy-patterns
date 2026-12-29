@@ -1,0 +1,12 @@
+{
+  "seed_summary": {
+    "n_seeds": 20,
+    "n_pairs": 190,
+    "mean_pairwise_ari": 0.9983,
+    "min_pairwise_ari": 0.9945,
+    "max_pairwise_ari": 1.0,
+    "sd_pairwise_ari": 0.0021,
+    "n_identical_pairs": 111
+  },
+  "unstable_clusters": []
+}

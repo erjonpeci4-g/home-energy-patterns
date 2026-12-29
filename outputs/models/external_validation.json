@@ -1,0 +1,36 @@
+{
+  "interpretation": "Best probe: gradient_boosting on R3, macro-F1 0.4368 against a stratified baseline of 0.3281 (absolute gain +0.1087, balanced accuracy 0.4431). The ceiling is modest. A supervised model with full label access recovers some ACORN signal from load shape, but far from a reliable prediction. The unsupervised clustering, which never sees the labels, should be expected to recover only a fraction of that, so a low ARI is consistent with the available signal.",
+  "null_summary": {
+    "ari": {
+      "observed": 0.003387104183147411,
+      "null_mean": -1.8028786776315134e-06,
+      "null_sd": 0.000537744110976276,
+      "null_p95": 0.0009449488235747904,
+      "null_max": 0.0025784465387845698,
+      "empirical_p": 0.000999000999000999,
+      "z_against_null": 6.302081217909523,
+      "exceeds_null_p95": true
+    },
+    "nmi": {
+      "observed": 0.0031985193149077886,
+      "null_mean": 0.00044146654922840956,
+      "null_sd": 0.0002519153267307788,
+      "null_p95": 0.0009174437784993651,
+      "null_max": 0.0016603734630353997,
+      "empirical_p": 0.000999000999000999,
+      "z_against_null": 10.944362939162625,
+      "exceeds_null_p95": true
+    },
+    "ami": {
+      "observed": 0.0027420633408900587,
+      "null_mean": -1.625193616190747e-05,
+      "null_sd": 0.00025203068395893407,
+      "null_p95": 0.00045994325290747034,
+      "null_max": 0.0012032131402816353,
+      "empirical_p": 0.000999000999000999,
+      "z_against_null": 10.944362939162625,
+      "exceeds_null_p95": true
+    }
+  },
+  "n_excluded_acorn": 49
+}

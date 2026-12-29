@@ -1,0 +1,6 @@
+group,ACORN-,ACORN-U,Adversity,Affluent,Comfortable
+ACORN-,1.0,0.9458,0.9618,0.964,0.9648
+ACORN-U,0.9458,1.0,0.9761,0.9842,0.9793
+Adversity,0.9618,0.9761,1.0,0.987,0.9954
+Affluent,0.964,0.9842,0.987,1.0,0.9952
+Comfortable,0.9648,0.9793,0.9954,0.9952,1.0

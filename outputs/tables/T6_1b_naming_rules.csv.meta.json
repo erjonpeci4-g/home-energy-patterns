@@ -1,0 +1,40 @@
+{
+  "stage": "Stage 11",
+  "timestamp_utc": "2026-08-22T09:29:19+00:00",
+  "git_sha": "31013a2",
+  "git_dirty": true,
+  "config_digest": "d534758c182425f9",
+  "config_path": "config\\config.yaml",
+  "libraries": {
+    "python": "3.13.6",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "tslearn": "0.9.0",
+    "matplotlib": "3.11.1",
+    "statsmodels": "0.14.6"
+  },
+  "runtime_seconds_so_far": 0.313,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": 4,
+  "columns": [
+    "cluster",
+    "name",
+    "name_full",
+    "rules_matched",
+    "n_rules_matched",
+    "evening_peak",
+    "night_dominant",
+    "daytime_occupied",
+    "morning_peaked",
+    "flat",
+    "high_consumption",
+    "low_consumption",
+    "weather_sensitive",
+    "weekend_dominant",
+    "irregular"
+  ],
+  "artifact": "T6_1b_naming_rules.csv",
+  "artifact_bytes": 802
+}

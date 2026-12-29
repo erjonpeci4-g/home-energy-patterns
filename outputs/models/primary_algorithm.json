@@ -1,0 +1,4 @@
+{
+  "primary_algorithm": "kmeans",
+  "reason": "kmeans has the highest silhouette in the common space R1 (0.1538) among solutions meeting the usability criteria, with no other solution within 0.01."
+}

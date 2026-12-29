@@ -1,0 +1,247 @@
+# =============================================================================
+# Phase 1 configuration.
+#
+# RULE: every threshold, path, seed and grid used anywhere in src/ is defined
+# here. No magic numbers inside functions. If a new constant is needed, it is
+# added to this file first and read via src.config.load_config().
+# =============================================================================
+
+project:
+  name: smart-meter-clustering
+  dissertation: "Clustering-Based Analysis of Residential Energy Consumption Patterns for Efficiency Insights"
+  student: "Erjon Peci"
+  dataset_slug: "jeanmidev/smart-meters-in-london"
+
+paths:
+  # raw_root is resolved at runtime by src/data/download.py (kagglehub cache).
+  # It is written to .env as SMC_RAW_ROOT so the 1 GB archive never enters the repo.
+  raw_root: null
+  interim: "data/interim"
+  processed: "data/processed"
+  figures: "outputs/figures"
+  tables: "outputs/tables"
+  models: "outputs/models"
+  logs: "outputs/logs"
+  docs: "docs"
+
+seeds:
+  # Section 3.5 reproducibility contract: propagated to numpy, scikit-learn, tslearn.
+  global_seed: 42
+  # Stage 6.2 seed-variance sweep and Stage 10.2 seed-sensitivity analysis.
+  sweep_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  stability_seeds_n: 20
+
+# ---------------------------------------------------------------------------
+# Stage 1 - expected schema. Deviations are logged, never silently absorbed.
+# ---------------------------------------------------------------------------
+schema:
+  hhblock_columns_prefix: "hh_"
+  hhblock_n_slots: 48
+  hhblock_id_columns: ["LCLid", "day"]
+  halfhourly_columns: ["LCLid", "tstp", "energy(kWh/hh)"]
+  daily_columns: ["LCLid", "day", "energy_median", "energy_mean", "energy_max",
+                  "energy_count", "energy_std", "energy_sum", "energy_min"]
+  households_columns: ["LCLid", "stdorToU", "Acorn", "Acorn_grouped", "file"]
+  weather_daily_required: ["time", "temperatureMax", "temperatureMin",
+                           "humidity", "windSpeed", "cloudCover"]
+  bank_holidays_columns: ["Bank holidays", "Type"]
+  # Stage 1.4 time-alignment check.
+  alignment_check_households: 3
+  expected_first_slot_start: "00:00"
+
+# ---------------------------------------------------------------------------
+# Stage 2 - EDA
+# ---------------------------------------------------------------------------
+eda:
+  sample_blocks: 12          # stratified block sample for the fast pass
+  sample_households_profiles: 12   # F4.4 / F4.5
+  percentiles: [0.1, 1, 25, 50, 75, 99, 99.9]
+  temperature_breakpoint_c: 15.0
+
+# ---------------------------------------------------------------------------
+# Stage 3 - preprocessing and quality filtering
+# ---------------------------------------------------------------------------
+preprocessing:
+  min_valid_halfhours: 40        # >= 83% completeness, from reference [1]
+  max_interpolatable_gaps: 8     # 1..8 missing slots are linearly interpolated
+  drop_zero_total_days: true
+  winsorise_percentile: 99.9     # applied to half-hourly values, global
+  max_daily_kwh: 200.0           # absolute domestic implausibility ceiling
+  min_valid_days: 180            # primary household inclusion threshold
+  min_valid_days_sensitivity: [90, 180, 365]
+  # Set by Stage 3 and then treated as locked; every chapter reports this n.
+  final_n: 5526
+
+# ---------------------------------------------------------------------------
+# Stage 4 - features and representations
+# ---------------------------------------------------------------------------
+features:
+  # Slot windows are half-open [start, end). Verified against the Stage 1.4
+  # alignment finding before use.
+  windows:
+    night:   [[44, 48], [0, 12]]   # 22:00-06:00
+    morning: [[12, 20]]            # 06:00-10:00
+    daytime: [[20, 34]]            # 10:00-17:00
+    evening: [[34, 44]]            # 17:00-22:00
+  seasons:
+    winter: [12, 1, 2]
+    spring: [3, 4, 5]
+    summer: [6, 7, 8]
+    autumn: [9, 10, 11]
+  base_load_percentile: 10
+  thermal:
+    temp_threshold_c: 15.0
+    min_days: 60
+    hdd_base_c: 15.5
+  correlation_flag_threshold: 0.9
+
+representations:
+  # Section 4.4. R3 width is asserted in code: 48 + 15 = 63.
+  r3_scalar_columns: 15
+  r3_profile_columns: 48
+  r3_block_weight: "sqrt(48/15)"   # documented; computed numerically in code
+  r3_exclude: ["mean_daily_kwh", "peak_hh"]
+  # Scalar features are winsorised at these percentiles before standardising into
+  # R3. Added after the Stage 4.5 diagnostics found a single
+  # household reaching z = 74 on winter_summer_ratio and carrying 6.6% of the
+  # whole scalar block's sum of squares.
+  # Applies to R3 assembly only: the scalars matrix itself is stored unwinsorised
+  # so Stage 11 profiling reports true values.
+  scalar_winsorise_percentiles: [0.1, 99.9]
+  pca_variance_target: 0.95
+  pca_variance_report: [0.80, 0.90, 0.95]
+
+# ---------------------------------------------------------------------------
+# Stage 6 - cluster count selection
+# ---------------------------------------------------------------------------
+selection:
+  k_min: 2
+  k_max: 15
+  kmeans_n_init_sweep: 25
+  # K-Shape SWEEP parameters only. Reduced from n_init=10, max_iter=100
+  # after the full-fidelity sweep was measured at ~8.5 hours (k=2 alone took 512 s
+  # and cost scales with k). The FINAL K-Shape fit in Stage 7.4 keeps the full
+  # values on the whole sample; only the exploratory k-sweep is reduced.
+  kshape_n_init_sweep: 5
+  kshape_max_iter: 30
+  # Stratified subsample used for the K-Shape k-sweep. null means use
+  # every household.
+  kshape_sweep_subsample: 2000
+  reference_published_k: 7      # reference [1], 4,438 households, same dataset
+  silhouette_bands:             # Rousseeuw, reference [12]
+    strong: 0.70
+    reasonable: 0.50
+    weak: 0.25
+  # Locked by Stage 6.7.
+  k_final: 4
+
+# ---------------------------------------------------------------------------
+# Stage 7 - clustering runs
+# ---------------------------------------------------------------------------
+clustering:
+  kmeans:
+    n_init: 50
+  ward:
+    linkage_method: "ward"
+    dendrogram_truncate_p: 30
+  dbscan:
+    min_samples_grid: [5, 10, 20, 50]
+    eps_scale_range: [0.5, 2.0]   # multipliers of the k-distance knee
+    eps_grid_steps: 10
+    max_noise_fraction: 0.30
+    spaces: ["R1", "R1_pca"]
+  kshape:
+    n_init: 10
+    max_iter: 100
+  alternatives:            # Stage 7b - near-neighbour alternatives to K-means
+    kmedoids:
+      max_iter: 300
+    fuzzy_cmeans:
+      fuzzifier_m: 2.0                          # Bezdek's standard default, left untuned
+      fuzzifier_sweep: [1.1, 1.25, 1.5, 2.0]    # reported so sharpness is not read off one m
+      max_iter: 300
+      tol: 1.0e-5
+    gmm:
+      covariance_type: "diag"   # full would need 1176 params per component at 48 dims
+      n_init: 10
+    spectral:
+      n_neighbors: 20
+      subsample: 2000      # eigendecomposition is O(n^3); size recorded in metadata
+
+# ---------------------------------------------------------------------------
+# Stage 8 - internal validation
+# ---------------------------------------------------------------------------
+internal_validation:
+  common_space: "R1"            # Section 3.3 fair-comparison rule
+  sbd_subsample_n: 2000         # native-space K-Shape evaluation
+  # Chosen by Stage 8; all Stage 11 profiling uses this solution.
+  primary_algorithm: "kmeans"
+
+# ---------------------------------------------------------------------------
+# Stage 9 - external validation
+# ---------------------------------------------------------------------------
+external_validation:
+  acorn_valid_groups: ["Affluent", "Comfortable", "Adversity"]
+  acorn_exclude: ["ACORN-U", "ACORN-"]
+  permutation_n: 1000
+  permutation_percentile: 95
+  supervised_probe:
+    cv_folds: 5
+    models: ["logistic", "gradient_boosting"]
+    representations: ["R1", "R3"]
+
+# ---------------------------------------------------------------------------
+# Stage 10 - stability and robustness
+# ---------------------------------------------------------------------------
+stability:
+  bootstrap_n: 100
+  bootstrap_fraction: 0.80
+  jaccard_bands:                # clusterboot convention
+    stable: 0.75
+    reportable: 0.60
+  ablation_representations: ["R1", "R2", "R3_unweighted", "R3_weighted"]
+
+# ---------------------------------------------------------------------------
+# Stage 11 - profiling and naming
+# ---------------------------------------------------------------------------
+profiling:
+  naming_rules:
+    evening_peak_slots: [34, 44]
+    evening_share_percentile: 75
+    load_factor_percentile: 75
+    high_consumption_tercile: 3
+    thermal_slope_percentile: 75
+    weekend_dominant_ratio: 0.9
+    irregular_cv_percentile: 75
+
+# ---------------------------------------------------------------------------
+# Stage 12 - secondary analyses
+# ---------------------------------------------------------------------------
+secondary:
+  magnitude_bins: 3             # terciles of mean_daily_kwh, reference [3]
+  # Weighted-average-correlation gains reference [3] reports for its two-stage
+  # method, across its three datasets. Verified against the source paper: the
+  # third dataset gained only 2.6%, which the portfolio's summary omitted.
+  reference3_published_gain: [2.6, 8.2, 8.9]   # percent, all three datasets
+  phase_shift:
+    sbd_similar_percentile: 5   # lowest 5% SBD
+    euclidean_far_percentile: 95
+    n_pairs_to_plot: 4
+  temporal_split: "median_date"
+
+# ---------------------------------------------------------------------------
+# Stage 0.8 - figure style, applied by src/viz/style.py to every figure
+# ---------------------------------------------------------------------------
+viz:
+  dpi: 300
+  figsize_single: [7.0, 4.5]
+  figsize_wide: [10.0, 4.5]
+  figsize_grid: [11.0, 8.0]
+  font_family: "DejaVu Sans"
+  font_size: 10
+  title_size: 11
+  cluster_palette: ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3",
+                    "#937860", "#DA8BC3", "#8C8C8C", "#CCB974", "#64B5CD",
+                    "#3A6EA5", "#B5651D", "#2E8B57", "#A0522D", "#6A5ACD"]
+  noise_colour: "#BBBBBB"
+  save_format: "png"

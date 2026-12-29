@@ -1,0 +1,5 @@
+algorithm,k,silhouette_common_space,silhouette_excluding_noise,coverage_pct,noise_pct,davies_bouldin,calinski_harabasz,n_clusters,largest_cluster_n,largest_cluster_pct,smallest_cluster_n,smallest_cluster_pct,size_ratio_largest_smallest,size_entropy_normalised,runtime_s
+kmeans,4,0.1538,,100.0,0.0,1.7583,1014.4,4,1869,33.82,589,10.66,3.17,0.9439,3.296
+dbscan,2,0.3187,0.4682,93.413,6.587,0.643,314.8,2,5104,98.88,58,1.12,88.0,0.0889,1.134
+ward,4,0.1049,,100.0,0.0,2.0408,741.2,4,1961,35.49,502,9.08,3.91,0.9319,0.001
+kshape,4,0.1046,,100.0,0.0,2.2876,584.8,4,2161,39.11,581,10.51,3.72,0.9209,256.93

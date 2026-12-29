@@ -1,0 +1,5 @@
+group,n_households,mean_daily_kwh,std_daily_kwh,sem,ci95_low,ci95_high
+ACORN-,2,15.3976,11.1502,7.8844,-0.0558,30.851
+Adversity,150,8.8685,5.7291,0.4678,7.9516,9.7853
+Affluent,248,12.582,10.7359,0.6817,11.2458,13.9182
+Comfortable,200,10.3814,7.1005,0.5021,9.3973,11.3654

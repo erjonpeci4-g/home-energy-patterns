@@ -1,0 +1,6 @@
+algorithm,relaxes,n_evaluated,silhouette,davies_bouldin,calinski_harabasz,largest_cluster_pct,size_entropy,ari_vs_kmeans,runtime_s
+kmeans (primary),-- reference --,5526,0.1537937999052906,1.758332683622029,1014.408013410752,33.82,0.9439,1.0,
+kmedoids,"mean centre -> medoid, robust to outliers",5526,0.12828616163314815,2.038360988040093,881.3517852265136,27.38,0.9969,0.5029,0.767
+fuzzy_cmeans,hard assignment -> degrees of membership,5526,0.0726240575970844,5.602702200949795,540.6748378614037,43.45,0.7391,0.3671,2.013
+gmm,spherical equal-variance clusters -> per-cluster covariance,5526,0.07882108361709603,2.4307036490384437,651.0007431686977,29.12,0.9888,0.3718,3.077
+spectral,"convex Euclidean clusters -> graph-based, non-convex",2000,0.16062491864397666,1.5600529610681992,331.1767493027389,37.65,0.8294,0.5299,0.428

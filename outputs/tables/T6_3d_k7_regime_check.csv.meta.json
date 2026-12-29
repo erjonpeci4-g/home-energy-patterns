@@ -1,0 +1,33 @@
+{
+  "stage": "Stage 12.5",
+  "timestamp_utc": "2026-08-23T15:27:47+00:00",
+  "git_sha": "6d8da1b",
+  "git_dirty": true,
+  "config_digest": "d534758c182425f9",
+  "config_path": "config\\config.yaml",
+  "libraries": {
+    "python": "3.13.6",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "tslearn": "0.9.0",
+    "matplotlib": "3.11.1",
+    "statsmodels": "0.14.6"
+  },
+  "runtime_seconds_so_far": 4.908,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": 11,
+  "columns": [
+    "solution",
+    "cluster",
+    "n_households",
+    "pct_of_sample",
+    "peak_halfhour",
+    "peak_clock",
+    "regime",
+    "mean_daily_kwh"
+  ],
+  "artifact": "T6_3d_k7_regime_check.csv",
+  "artifact_bytes": 833
+}

@@ -1,0 +1,6 @@
+block,hhblock_household_days,halfhourly_household_days,household_days_absent_from_hhblock,hhblock_below_threshold,halfhourly_below_threshold,hhblock_incomplete_days,halfhourly_incomplete_days
+0,25286,25574,288,0,126,50,288
+1,31243,31731,488,0,178,50,488
+2,30771,31133,362,0,153,47,362
+3,28545,28860,315,0,152,47,315
+4,30490,30804,314,0,141,48,314

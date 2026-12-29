@@ -1,0 +1,5 @@
+cluster,name,name_full,rules_matched,n_rules_matched,evening_peak,night_dominant,daytime_occupied,morning_peaked,flat,high_consumption,low_consumption,weather_sensitive,weekend_dominant,irregular
+0,Low-Consumption Irregular 17:30 Peakers,Low-Consumption Irregular 17:30 Peakers,"low_consumption, irregular",2,False,False,False,False,False,False,True,False,False,True
+1,Night Users,Night Users,night_dominant,1,False,True,False,False,False,False,False,False,False,False
+2,Weather-Sensitive Evening Peakers,Weather-Sensitive Evening Peakers,"evening_peak, weather_sensitive",2,True,False,False,False,False,False,False,True,False,False
+3,High-Consumption Steady Users,High-Consumption Steady Users,"daytime_occupied, flat, high_consumption",3,False,False,True,False,True,True,False,False,False,False

@@ -1,0 +1,5 @@
+| algorithm   |   k_by_silhouette_max |   silhouette_at_best |   k_by_davies_bouldin_min |   k_by_calinski_harabasz_max |   k_by_elbow |   max_silhouette_sd_across_seeds |   k_published_reference1 |   k_by_dendrogram_gap |
+|:------------|----------------------:|---------------------:|--------------------------:|-----------------------------:|-------------:|---------------------------------:|-------------------------:|----------------------:|
+| kmeans      |                     2 |               0.1735 |                        13 |                            2 |            6 |                           0.0027 |                        7 |                     4 |
+| kshape      |                     2 |               0.1607 |                         4 |                            3 |            6 |                         nan      |                        7 |                     4 |
+| ward        |                     3 |               0.1427 |                         6 |                            2 |            6 |                         nan      |                        7 |                     4 |

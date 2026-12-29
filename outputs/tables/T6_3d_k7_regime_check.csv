@@ -1,0 +1,12 @@
+solution,cluster,n_households,pct_of_sample,peak_halfhour,peak_clock,regime,mean_daily_kwh
+k=4 (primary),0,589,10.66,35,17:30,evening (17:00-21:00),9.371
+k=4 (primary),1,1269,22.96,43,21:30,night (21:00-00:00),10.188
+k=4 (primary),2,1869,33.82,38,19:00,evening (17:00-21:00),9.435
+k=4 (primary),3,1799,32.56,37,18:30,evening (17:00-21:00),11.271
+k=7 (diagnostic),0,1117,20.21,37,18:30,evening (17:00-21:00),11.327
+k=7 (diagnostic),1,1038,18.78,40,20:00,evening (17:00-21:00),11.502
+k=7 (diagnostic),2,133,2.41,1,00:30,post-midnight (00:00-05:00),15.861
+k=7 (diagnostic),3,605,10.95,43,21:30,night (21:00-00:00),9.413
+k=7 (diagnostic),4,830,15.02,36,18:00,evening (17:00-21:00),8.635
+k=7 (diagnostic),5,446,8.07,17,08:30,early morning (05:00-10:00),8.616
+k=7 (diagnostic),6,1357,24.56,40,20:00,evening (17:00-21:00),9.545

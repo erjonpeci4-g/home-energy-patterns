@@ -1,0 +1,30 @@
+{
+  "stage": "Stage 12",
+  "timestamp_utc": "2026-08-23T15:43:36+00:00",
+  "git_sha": "6d8da1b",
+  "git_dirty": true,
+  "config_digest": "0d8e4db16928a4a5",
+  "config_path": "config\\config.yaml",
+  "libraries": {
+    "python": "3.13.6",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "tslearn": "0.9.0",
+    "matplotlib": "3.11.1",
+    "statsmodels": "0.14.6"
+  },
+  "runtime_seconds_so_far": 0.214,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": 4,
+  "columns": [
+    "cluster",
+    "single_stage_r",
+    "two_stage_r",
+    "n",
+    "improvement_pct"
+  ],
+  "artifact": "T6_4_two_stage_comparison.csv",
+  "artifact_bytes": 216
+}

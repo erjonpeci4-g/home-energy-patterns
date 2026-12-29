@@ -1,0 +1,17 @@
+#,feature,formula,justification,in_R3
+1,mean_daily_kwh,mean of daily totals (kWh),Magnitude. Held out of shape clustering by design (Section 3.2); used for profiling in Stage 11 and as the split variable in the Stage 12.1 two-stage analysis.,False
+2,peak_hh,argmax of the mean 48-value profile,The household's busiest half-hour. Among the top SHAP drivers of cluster membership in reference [1] on this dataset.,False
+3,"peak_sin, peak_cos",sin and cos of 2*pi*peak_hh/48,Peak hour is circular: slot 47 and slot 0 are 30 minutes apart in time but 47 units apart on the raw index. The unit-circle encoding makes Euclidean distance monotone in true circular time difference. Two columns from one feature.,True
+4,night_share,"sum of slots [[44, 48], [0, 12]] / daily total",22:00-06:00. Base-load behaviour: what the household draws when nobody is acting.,True
+5,morning_share,"sum of slots [[12, 20]] / daily total","06:00-10:00. Morning routine intensity, and how compressed it is.",True
+6,daytime_share,"sum of slots [[20, 34]] / daily total","10:00-17:00. Daytime occupancy proxy, separating households with someone at home during working hours.",True
+7,evening_share,"sum of slots [[34, 44]] / daily total",17:00-22:00. The dominant residential peak and the window that matters most for network capacity and time-of-use tariff design.,True
+8,weekday_weekend_ratio,mean weekday total / mean weekend total,A SHAP driver in reference [1]. Below 1.0 indicates weekday absence.,True
+9,winter_summer_ratio,mean winter daily total / mean summer daily total,"Proxy for electric heating. Gas-heated homes sit near 1.2-1.5; electric primary heating pushes well above 2. A proxy, since heating fuel is not recorded.",True
+10,daily_cv,std of daily totals / mean of daily totals,"Routine-driven versus erratic. Also quantifies the cost of averaging across days (Section 3.1), and is reported per cluster in Stage 11 for that reason.",True
+11,load_factor,mean of profile / max of profile,"Flatness on (0,1]. The standard power-systems definition, directly interpretable to an energy audience. Low means peaky.",True
+12,base_load_share,(p10 of profile * 48) / sum of profile,Proportion of consumption that is always-on. Uses the 10th percentile rather than the minimum so a single anomalous half-hour cannot set the feature.,True
+13,profile_entropy,"-sum(p_i * log p_i), p = profile normalised to sum 1","Concentration of consumption in time. Maximal at log(48)=3.871 for a uniform day. Responds to the whole distribution, where load_factor responds only to the peak.",True
+14,thermal_slope,"OLS slope of daily total on daily mean temperature, days below 15.0 C, minimum 60 such days",Heating responsiveness. Used to tell weather-sensitive clusters apart.,True
+15,thermal_r2,R-squared of that regression,"How reliable the slope is. A steep slope with low R2 is noise, not a heating response, and the pair must be read together.",True
+16,holiday_ratio,mean bank-holiday total / mean non-holiday weekday total,"Whether the household behaves as if occupied on public holidays, which separates workplace-driven weekday patterns from other causes.",True
